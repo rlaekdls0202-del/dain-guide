@@ -11,7 +11,7 @@
      0. 상수 · 설정
      --------------------------------------------------------- */
   var ADMIN_EMAIL = String(window.ADMIN_EMAIL || 'rlaekdls0202@gmail.com').trim().toLowerCase();
-  var LS_KEY = 'dain-guide-notes-v1';
+  var LS_KEY = 'dain-guide-notes-v2';
   var MAX_LEN = 300;
   var COOLDOWN_MS = 5000;
   var FIREBASE_VERSION = '10.14.1';
