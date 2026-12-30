@@ -20,29 +20,24 @@
   var STAGES = [
     { id: 1, title: '3월 첫날 체크리스트', question: '새 학기 첫날, 이건 미리 챙기면 좋아!', tile: '#E6E0FA', icon: 'firstday' },
     { id: 2, title: '다인쌤 공략법', question: '다인쌤과 한 해 잘 지내는 나만의 꿀팁이 있다면?', tile: '#F9DCE8', icon: 'apple' },
-    { id: 3, title: '다인쌤의 첫인상', question: '처음 만났을 때 다인쌤은 어땠고, 알고 보니 어땠어?', tile: '#FFF3CC', icon: 'smiley' },
-    { id: 4, title: '다인쌤이 좋아하는 것 / 싫어하는 것', question: '다인쌤의 소소한 취향과 조심할 점을 알려 줘!', tile: '#DFF0E8', icon: 'pencil' },
-    { id: 5, title: '수업·수행평가 생존법', question: '다인쌤 수업과 수행평가, 이렇게 하면 살아남는다!', tile: '#E6E0FA', icon: 'book' },
-    { id: 6, title: '시험 기간 공부 꿀팁', question: '시험 기간, 이렇게 준비하면 좋아!', tile: '#FFF3CC', icon: 'bulb' },
-    { id: 7, title: '학교생활 꿀팁', question: '급식·매점·야자까지, 미리 알면 좋은 학교생활 꿀팁은?', tile: '#DFF0E8', icon: 'school' },
-    { id: 8, title: '지친 날 열어 봐', question: '힘들고 지칠 때, 선배가 건네는 한마디', tile: '#F9DCE8', icon: 'heart' },
-    { id: 9, title: '내년에 이 글을 볼 후배들에게 한마디', question: '내년 이 반에 올 후배에게 남기는 응원 한마디!', tile: '#FFF3CC', icon: 'star' }
+    { id: 3, title: '다인쌤이 좋아하는 것 / 싫어하는 것', question: '다인쌤의 소소한 취향과 조심할 점을 알려 줘!', tile: '#FFF3CC', icon: 'pencil' },
+    { id: 4, title: '수업·수행평가 생존법', question: '다인쌤 수업과 수행평가, 이렇게 하면 살아남는다!', tile: '#DFF0E8', icon: 'book' },
+    { id: 5, title: '학교생활 꿀팁', question: '급식·매점·야자까지, 미리 알면 좋은 학교생활 꿀팁은?', tile: '#E6E0FA', icon: 'school' },
+    { id: 6, title: '내년에 이 글을 볼 후배들에게 한마디', question: '내년 이 반에 올 후배에게 남기는 응원 한마디!', tile: '#F9DCE8', icon: 'star' }
   ];
   var STAGE_BY_ID = {};
   STAGES.forEach(function (s) { STAGE_BY_ID[s.id] = s; });
 
-  /* 데모(localStorage) 모드에서만 로드되는 미리보기용 예시 쪽지 9개 */
+  /* 데모(localStorage) 모드에서만 로드되는 미리보기용 예시 쪽지 6개 */
   var DEMO_SEED = [
     { stageId: 1, text: '첫날엔 실내화랑 필통, 그리고 웃는 얼굴만 챙겨 가면 돼! 자리는 먼저 앉는 사람이 임자야 ㅎㅎ' },
     { stageId: 2, text: '쉬는 시간에 궁금한 걸 직접 물어보러 가면 정말 친절하게 알려 주셔요. 아침 인사도 잊지 마세요!' },
-    { stageId: 3, text: '첫날엔 되게 무서운 선생님인 줄 알았는데, 알고 보면 제일 웃긴 선생님이야. 긴장 안 해도 돼!' },
-    { stageId: 4, text: '다인쌤은 따뜻한 말 한마디를 참 좋아하신대. 대신 수업 시간에 엎드려 자는 건 정말 싫어하시니까 고개는 꼭 들고 있자!' },
-    { stageId: 5, text: '수행평가는 안내문을 받자마자 할 일을 3개로 쪼개 적어 두면 마감 전날 밤을 새지 않아도 돼. 풀이 과정도 끝까지 쓰기!' },
-    { stageId: 6, text: '시험 2주 전부터는 학교 프린트부터 다시 봐. 다인쌤이 강조한 부분이 진짜 나와!' },
-    { stageId: 7, text: '매점은 2교시 쉬는 시간에 가면 줄이 제일 짧아. 야자 끝나고 나면 급식실 옆 자판기가 우리 반 인기 스팟이야!' },
-    { stageId: 8, text: '오늘은 좀 힘들었어도 넌 이미 충분히 잘하고 있어. 오늘 밤은 푹 쉬고, 내일의 너에게 맛있는 거 꼭 사 주기!' },
-    { stageId: 9, text: '이 반은 생각보다 훨씬 따뜻해. 걱정하지 말고 첫날 먼저 인사해 봐. 그 한마디로 1년이 편해질 거야!' }
+    { stageId: 3, text: '다인쌤은 따뜻한 말 한마디를 참 좋아하신대. 대신 수업 시간에 엎드려 자는 건 정말 싫어하시니까 고개는 꼭 들고 있자!' },
+    { stageId: 4, text: '수행평가는 안내문을 받자마자 할 일을 3개로 쪼개 적어 두면 마감 전날 밤을 새지 않아도 돼. 풀이 과정도 끝까지 쓰기!' },
+    { stageId: 5, text: '매점은 2교시 쉬는 시간에 가면 줄이 제일 짧아. 야자 끝나고 나면 급식실 옆 자판기가 우리 반 인기 스팟이야!' },
+    { stageId: 6, text: '이 반은 생각보다 훨씬 따뜻해. 걱정하지 말고 첫날 먼저 인사해 봐. 그 한마디로 1년이 편해질 거야!' }
   ];
+
 
 
   /* ---------------------------------------------------------
@@ -580,9 +575,9 @@
       p.setAttribute('aria-hidden', 'true');
       grid.appendChild(p);
     }
-    ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'].forEach(function (a) { addPath('path-h', a); });
-    ['v1', 'v2'].forEach(function (a) { addPath('path-v', a); });
-    for (var i = 1; i <= 8; i++) addPath('path-m', 'm' + i);
+    ['h1', 'h2', 'h3', 'h4'].forEach(function (a) { addPath('path-h', a); });
+    ['v1'].forEach(function (a) { addPath('path-v', a); });
+    for (var i = 1; i <= 5; i++) addPath('path-m', 'm' + i);
 
     wrap.appendChild(grid);
   }
@@ -663,9 +658,7 @@
     var seedCount = store.notes.filter(function (n) { return n.seed; }).length;
     if (seedCount > 0) {
       notice.hidden = false;
-      notice.textContent = seedCount === DEMO_SEED.length
-        ? '미리보기용 예시 쪽지 9개가 들어 있어요 — 관리 모드에서 한 번에 비울 수 있어요'
-        : '미리보기용 예시 쪽지 ' + seedCount + '개가 들어 있어요 — 관리 모드에서 한 번에 비울 수 있어요';
+      notice.textContent = '미리보기용 예시 쪽지 ' + seedCount + '개가 들어 있어요 — 관리 모드에서 한 번에 비울 수 있어요';
     } else {
       notice.hidden = true;
     }
@@ -759,8 +752,9 @@
 
   function stepStage(delta) {
     var next = state.stage + delta;
-    if (next > 9) next = 1;
-    if (next < 1) next = 9;
+    var last = STAGES[STAGES.length - 1].id;
+    if (next > last) next = 1;
+    if (next < 1) next = last;
     state.stage = next;
     renderStageModal(false);
   }
@@ -1354,8 +1348,10 @@
   function switchPresentStage(delta) {
     var cur = pres.stageId;
     var next;
-    if (delta > 0) next = (cur === null) ? 1 : (cur === 9 ? null : cur + 1);
-    else next = (cur === null) ? 9 : (cur === 1 ? null : cur - 1);
+    var firstId = STAGES[0].id;
+    var lastId = STAGES[STAGES.length - 1].id;
+    if (delta > 0) next = (cur === null) ? firstId : (cur === lastId ? null : cur + 1);
+    else next = (cur === null) ? lastId : (cur === firstId ? null : cur - 1);
     pres.stageId = next;
     pres.shuffled = false;
     pres.idx = 0;
