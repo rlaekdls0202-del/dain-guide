@@ -10,12 +10,12 @@
     실제 보안은 firestore.rules 와 Authentication 이 담당합니다.)
    ========================================================= */
 window.FIREBASE_CONFIG = {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: ""
+  apiKey: "AIzaSyAyX1-hkd6TEeR_7d0wJIrGZ_jlt38RMG8",
+  authDomain: "dain-guide.firebaseapp.com",
+  projectId: "dain-guide",
+  storageBucket: "dain-guide.firebasestorage.app",
+  messagingSenderId: "529301238429",
+  appId: "1:529301238429:web:e45d6ad59f984d8ac25a74"
 };
 
 /* 관리자 이메일 — 이 Google 계정만 쪽지 숨김/삭제와 백업을 할 수 있어요.

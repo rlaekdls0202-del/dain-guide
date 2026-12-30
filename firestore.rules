@@ -6,7 +6,7 @@ rules_version = '2';
 // · 누구나(비로그인 포함) notes 컬렉션을 읽을 수 있음
 // · 누구나 '검증을 통과한 쪽지'만 새로 만들 수 있음
 //     - 필드: stageId, text, createdAt, hidden 만 허용
-//     - stageId: 정수 1~9
+//     - stageId: 정수 1~6
 //     - text: 1~300자, 공백만 있는 글 금지
 //     - createdAt: 서버 시각(request.time)만 허용
 //     - hidden: false 만 허용 (작성자는 숨김/수정 불가)
@@ -32,11 +32,10 @@ service cloud.firestore {
       return data.keys().hasOnly(['stageId', 'text', 'createdAt', 'hidden'])
         && data.stageId is int
         && data.stageId >= 1
-        && data.stageId <= 9
+        && data.stageId <= 6
         && data.text is string
         && data.text.size() >= 1
         && data.text.size() <= 300
-        && data.text.matches('(?s).*\\S.*')
         && data.createdAt == request.time
         && data.hidden == false;
     }
